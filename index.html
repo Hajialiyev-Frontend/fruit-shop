@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Şirin Meyvə — təzə meyvə və tərəvəzlər qapınızda</title>
+  <meta name="description" content="Təzə, təbii meyvə və tərəvəzlər. Sifariş verin, qapınıza çatdıraq." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Şirin Meyvə"><span class="logo-mark">🍓</span> Şirin Meyvə</a>
+    <nav class="nav-links" aria-label="Menyu">
+      <a href="#why">Niyə biz</a>
+      <a href="#shop">Məhsullar</a>
+      <a href="#how">Necə işləyir</a>
+    </nav>
+    <button class="cart-btn" id="open-cart" aria-label="Səbəti aç">
+      🛒 <span class="cart-label">Səbət</span>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="hero-text">
+        <span class="pill">🌿 Hər gün təzə dərilir</span>
+        <h1>Təzə meyvə və tərəvəz,<br /><span class="grad">yumşaq dadlar</span></h1>
+        <p>Bağdan və tarlalardan birbaşa süfrənizə. Seçin, səbətə atın, qapınıza çatdıraq.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shop">Alış-verişə başla</a>
+          <a class="btn btn-soft" href="#how">Necə işləyir?</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="bowl">
+          <span class="f f1">🍓</span><span class="f f2">🍑</span><span class="f f3">🥕</span>
+          <span class="f f4">🍇</span><span class="f f5">🥦</span><span class="f f6">🍅</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="why">
+      <article class="why-card c1"><span>🌱</span><h3>100% təbii</h3><p>Kimyəvi əlavələr yoxdur, yalnız təbiətin şirinliyi.</p></article>
+      <article class="why-card c2"><span>🚚</span><h3>Sürətli çatdırılma</h3><p>Sifarişiniz eyni gün qapınıza çatdırılır.</p></article>
+      <article class="why-card c3"><span>💝</span><h3>Yumşaq qablaşdırma</h3><p>Məhsullar əzilmədən, qayğı ilə qablaşdırılır.</p></article>
+    </section>
+
+    <section class="shop" id="shop">
+      <div class="section-head">
+        <h2>Meyvə və tərəvəzlər</h2>
+        <p>Mövsümün ən təzə seçimləri</p>
+      </div>
+      <div class="toolbar">
+        <div class="search">
+          <span aria-hidden="true">🔍</span>
+          <input id="search" type="search" placeholder="Məhsul axtar…" aria-label="Məhsul axtar" />
+        </div>
+        <select id="sort" aria-label="Sırala">
+          <option value="default">Sıralama</option>
+          <option value="price-asc">Qiymət: ucuzdan bahaya</option>
+          <option value="price-desc">Qiymət: bahadan ucuza</option>
+          <option value="name">Ada görə</option>
+        </select>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="Kateqoriyalar"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="section-head"><h2>3 addımda sifariş</h2></div>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Seç</h3><p>Sevdiyin meyvə və tərəvəzləri səbətə əlavə et.</p></div>
+        <div class="step"><b>2</b><h3>Sifariş ver</h3><p>Ad, telefon və ünvanı yaz.</p></div>
+        <div class="step"><b>3</b><h3>Dadını çıxar</h3><p>Təzə məhsullar qapında!</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="logo"><span class="logo-mark">🍓</span> Şirin Meyvə</div>
+    <p>Hər gün 09:00 – 21:00 · Bakı · Pulsuz çatdırılma 30 ₼-dan yuxarı</p>
+    <p class="credit">Məhsul şəkilləri: Vikipediya / Wikimedia Commons (açıq lisenziya)</p>
+  </footer>
+
+  <!-- Səbət -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Səbət" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Səbətim</h2>
+      <button class="icon-btn" id="close-cart" aria-label="Bağla">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="row"><span>Ümumi</span><strong id="cart-total">0.00 ₼</strong></div>
+      <button class="btn btn-primary btn-block" id="checkout-btn">Sifarişi tamamla</button>
+    </div>
+  </aside>
+
+  <!-- Sifariş formu -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="icon-btn modal-close" id="close-modal" aria-label="Bağla">✕</button>
+      <div id="order-form-wrap">
+        <h2 id="modal-title">Sifarişi tamamla</h2>
+        <form id="order-form" novalidate>
+          <label>Ad, soyad<input name="name" required maxlength="60" autocomplete="name" placeholder="Məs: Leyla Məmmədova" /></label>
+          <label>Telefon<input name="phone" required type="tel" autocomplete="tel" placeholder="+994 50 000 00 00" /></label>
+          <label>Ünvan<input name="address" required maxlength="200" autocomplete="street-address" placeholder="Şəhər, küçə, ev/mənzil" /></label>
+          <label>Qeyd (ixtiyari)<textarea name="note" maxlength="300" rows="2" placeholder="Məs: zəng edin, qapıda qoyun…"></textarea></label>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit" id="submit-btn">WhatsApp ilə sifariş ver</button>
+        </form>
+      </div>
+      <div id="order-success" hidden>
+        <div class="success-emoji">💬</div>
+        <h2>Demək olar, hazırdır!</h2>
+        <p>WhatsApp açıldı. Sifarişi mağazaya göndərmək üçün orada <strong>göndər</strong> düyməsinə basın.</p>
+        <p class="muted">Ümumi məbləğ: <strong id="order-total"></strong></p>
+        <p class="muted"><a id="wa-link" class="inline-link" href="#" target="_blank" rel="noopener">WhatsApp açılmadısa bura basın</a></p>
+        <button class="btn btn-soft btn-block" id="success-close">Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/prices.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
